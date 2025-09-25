@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Screen out of order</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="tv-noise" id="tv-noise"><p style="color: brown; text-align: center;">DESIGN BY MODIBO KANE</p></div>
+    <div class="box-move">DESIGN BY OUMAR</div>
+
+
+    <script>
+        const canvas = document.createElement('canvas');
+        const tv = document.getElementById('tv-noise');
+        tv.appendChild(canvas);
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        function nomquetuveux(){
+            const idata = ctx.createImageData(canvas.width, canvas.height);
+        const buffer32 = new Uint32Array(idata.data.buffer);
+        const len = buffer32.length
+
+        for(let i = 0; i < len; i++){
+            const grid = Math.random() * 255|0
+            // le Math.random() renvoi des nombre entre 0 et 1 
+            //à chaque fois qu'il recupère un nombre il le multiplie par 255
+            // l'une fois après la multiplication on obtien un nombre à virgule entre 0 et 255 et le |0 il rend ce nombre entier
+            buffer32[i]= (255 << 24)|(grid << 16)|(grid << 8)| grid
+        }
+
+        ctx.putImageData(idata, 0, 0)
+        }
+
+        function loop(){
+            nomquetuveux();
+            requestAnimationFrame(loop);
+        }
+
+        loop()
+
+
+    </script>
+</body>
+</html>
